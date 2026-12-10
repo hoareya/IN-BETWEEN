@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#42404B">
+  <meta name="description" content="An interactive field of photographs about belonging, distance, and what changes when we return.">
+  <title>In Between — A field of belonging</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="photos.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="filter-definitions" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="memory-duotone" color-interpolation-filters="sRGB">
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncR type="gamma" amplitude="1" exponent=".84" offset="0"/>
+        <feFuncG type="gamma" amplitude="1" exponent=".84" offset="0"/>
+        <feFuncB type="gamma" amplitude="1" exponent=".84" offset="0"/>
+      </feComponentTransfer>
+      <feColorMatrix type="matrix" values="
+        .643137 0 0 0 .258824
+        0 .678431 0 0 .250980
+        0 0 .588235 0 .294118
+        0 0 0 1 0"/>
+    </filter>
+  </svg>
+  <main class="field" id="field" aria-label="Interactive photograph field">
+    <div class="photos" id="photos"></div>
+  </main>
+  <button type="button" class="floating import" id="import" aria-label="Create your own — upload photos">
+    <span class="import-label" aria-hidden="true">create your own</span>
+    <span class="import-symbol" aria-hidden="true">+</span>
+  </button>
+  <button type="button" class="floating back" id="step-back" aria-label="Step back" title="Step back" hidden>
+    <span aria-hidden="true">↶</span>
+  </button>
+  <input type="file" id="files" multiple accept="image/*,.heic,.heif" hidden>
+  <div id="status" class="sr-only" role="status"></div>
+</body>
+</html>
